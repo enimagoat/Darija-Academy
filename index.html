@@ -6,10 +6,11 @@
   <title>Darija Mastery</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Moteur Vocal HD -->
+  <script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE_KEY"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     body { font-family: 'Inter', sans-serif; }
-    .font-arabic { font-family: 'Noto Sans Arabic', sans-serif; }
     .custom-scroll::-webkit-scrollbar { width: 4px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
   </style>
@@ -20,12 +21,12 @@
   <header class="border-b border-zinc-800/80 bg-[#09090b]/80 backdrop-blur-md sticky top-0 z-50">
     <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
       <div class="flex items-center space-x-3 cursor-pointer" onclick="showTableView()">
-        <div class="w-7 h-7 bg-zinc-800 text-zinc-100 rounded-md flex items-center justify-center font-bold text-xs font-arabic border border-zinc-700">
-          د
+        <div class="w-7 h-7 bg-zinc-800 text-zinc-100 rounded-md flex items-center justify-center font-bold text-xs border border-zinc-700 font-mono">
+          DM
         </div>
         <div class="flex items-baseline space-x-2">
           <span class="text-sm font-semibold tracking-tight text-white">Darija Mastery</span>
-          <span class="text-[11px] text-zinc-500 hidden sm:inline">A1 ➔ C2</span>
+          <span class="text-[11px] text-zinc-500 hidden sm:inline">100% Latin • Voix HD</span>
         </div>
       </div>
 
@@ -45,7 +46,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 space-y-5">
 
-    <!-- Review Banner (Apparaît seulement s'il y a des erreurs) -->
+    <!-- Review Banner -->
     <div id="review-banner" class="hidden bg-rose-950/20 border border-rose-900/40 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center space-x-3 text-center sm:text-left">
         <div class="w-7 h-7 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0 border border-rose-500/20">
@@ -61,7 +62,7 @@
       </button>
     </div>
 
-    <!-- VIEW 1: Main Table (Conforme à ta capture, épuré) -->
+    <!-- VIEW 1: Main Table -->
     <section id="view-table" class="space-y-3">
       <div class="flex items-center justify-between px-1 text-xs text-zinc-400">
         <span class="font-medium text-zinc-300">Niveaux & Parcours</span>
@@ -155,8 +156,8 @@
         <p id="immersion-desc" class="text-xs text-zinc-400"></p>
         <div class="p-3 bg-zinc-900/60 rounded-md border border-zinc-800/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
           <div>
-            <div id="immersion-sample-lat" class="text-xs text-zinc-300 font-mono"></div>
-            <div id="immersion-sample-ar" class="text-sm font-arabic text-zinc-100 font-semibold mt-0.5"></div>
+            <div id="immersion-sample-lat" class="text-xs sm:text-sm text-zinc-200 font-semibold font-mono"></div>
+            <div class="text-[11px] text-zinc-500 mt-0.5">Écoute la prononciation authentique</div>
           </div>
           <button id="immersion-play-btn" class="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium rounded-md text-xs flex items-center gap-1.5 shrink-0 transition border border-zinc-700">
             <i class="fa-solid fa-volume-high text-xs"></i> Écouter
@@ -181,16 +182,16 @@
         lessonsCount: 50,
         themes: "Salutations, présentation, nombres, famille, maison, nourriture, fruits, couleurs, jours, corps",
         subThemes: [
-          { title: "Salutations & Politesse", mediaSource: "Micro-trottoir Rabat", mediaDesc: "Salutations spontanées du matin dans la médina.", vocab: "Salam oualaykoum, Labas 3lik ?", ar: "سلام وعليكم، لاباس عليك ؟", lat: "salam oualaykoum" },
-          { title: "Présentation de soi", mediaSource: "Interview Jeunesse", mediaDesc: "Un jeune se présente et donne son quartier d'origine.", vocab: "Smiti Amine, mtcharfin bzaf", ar: "سميتي أمين، متشرفين بزاف", lat: "smiti" },
-          { title: "Les Nombres de base", mediaSource: "Marché aux légumes", mediaDesc: "Comptage des cagettes et prix au kilo.", vocab: "Wahed, Jouj, Tleta, Reb3a", ar: "واحد، جوج، تلاتة، ربعة", lat: "wahed jouj" },
-          { title: "La Famille proche", mediaSource: "Podcast Famille", mediaDesc: "Discussion sur les frères et les parents.", vocab: "L-walidin, khoya l-kbir, khti", ar: "الوالدين، خويا الكبير، ختي", lat: "l-walidin" },
-          { title: "La Maison & les Pièces", mediaSource: "Visite Dar", mediaDesc: "Visite guidée d'une maison traditionnelle.", vocab: "Dar kbira, bit n3as, koujina", ar: "دار كبيرة، بيت النعاس، كوجينة", lat: "bit n3as" },
-          { title: "Nourriture & Boissons", mediaSource: "Café populaire", mediaDesc: "Commande du petit-déjeuner au comptoir.", vocab: "Khobz skhoun, zit l-3oud, atay", ar: "الخبز سخون، زيت العود، أتاي", lat: "khobz" },
-          { title: "Fruits de saison", mediaSource: "Souk hebdomadaire", mediaDesc: "Annonce des fruits frais du jour.", vocab: "Bnan, teffah, l-hendiya, limoun", ar: "بنان، تفاح، الهندية، ليمون", lat: "teffah" },
-          { title: "Les Couleurs", mediaSource: "Boutique Tissus", mediaDesc: "Choix de teintes pour une djellaba.", vocab: "Khel, byed, hmer, kher, sfer", ar: "كحل، بيض، حمر، خضر، صفر", lat: "byed" },
-          { title: "Jours de la semaine", mediaSource: "Planning de Travail", mediaDesc: "Organisation des jours ouvrés de la semaine.", vocab: "L-tnin, tlat, larb3, l-khmis", ar: "التنين، التلات، لاربع، الخميس", lat: "l-tnin" },
-          { title: "Le Corps humain", mediaSource: "Pharmacie de quartier", mediaDesc: "Explication de la zone douloureuse.", vocab: "Ras, 3inin, yedd, rejel", ar: "راس، عينين، يد، رجل", lat: "ras" }
+          { title: "Salutations & Politesse", mediaSource: "Micro-trottoir Rabat", mediaDesc: "Salutations spontanées du matin dans la médina.", vocab: "Salam oualaykoum, Labas 3lik ?", ttsAudio: "سلام وعليكم، لاباس عليك ؟", lat: "salam oualaykoum" },
+          { title: "Présentation de soi", mediaSource: "Interview Jeunesse", mediaDesc: "Un jeune se présente et donne son quartier d'origine.", vocab: "Smiti Amine, mtcharfin bzaf", ttsAudio: "سميتي أمين، متشرفين بزاف", lat: "smiti" },
+          { title: "Les Nombres de base", mediaSource: "Marché aux légumes", mediaDesc: "Comptage des cagettes et prix au kilo.", vocab: "Wahed, Jouj, Tleta, Reb3a", ttsAudio: "واحد، جوج، تلاتة، ربعة", lat: "wahed jouj" },
+          { title: "La Famille proche", mediaSource: "Podcast Famille", mediaDesc: "Discussion sur les frères et les parents.", vocab: "L-walidin, khoya l-kbir, khti", ttsAudio: "الوالدين، خويا الكبير، ختي", lat: "l-walidin" },
+          { title: "La Maison & les Pièces", mediaSource: "Visite Dar", mediaDesc: "Visite guidée d'une maison traditionnelle.", vocab: "Dar kbira, bit n3as, koujina", ttsAudio: "دار كبيرة، بيت النعاس، كوجينة", lat: "bit n3as" },
+          { title: "Nourriture & Boissons", mediaSource: "Café populaire", mediaDesc: "Commande du petit-déjeuner au comptoir.", vocab: "Khobz skhoun, zit l-3oud, atay", ttsAudio: "الخبز سخون، زيت العود، أتاي", lat: "khobz" },
+          { title: "Fruits de saison", mediaSource: "Souk hebdomadaire", mediaDesc: "Annonce des fruits frais du jour.", vocab: "Bnan, teffah, l-hendiya, limoun", ttsAudio: "بنان، تفاح، الهندية، ليمون", lat: "teffah" },
+          { title: "Les Couleurs", mediaSource: "Boutique Tissus", mediaDesc: "Choix de teintes pour une djellaba.", vocab: "Khel, byed, hmer, kher, sfer", ttsAudio: "كحل، بيض، حمر، خضر، صفر", lat: "byed" },
+          { title: "Jours de la semaine", mediaSource: "Planning de Travail", mediaDesc: "Organisation des jours ouvrés de la semaine.", vocab: "L-tnin, tlat, larb3, l-khmis", ttsAudio: "التنين، التلات، لاربع، الخميس", lat: "l-tnin" },
+          { title: "Le Corps humain", mediaSource: "Pharmacie de quartier", mediaDesc: "Explication de la zone douloureuse.", vocab: "Ras, 3inin, yedd, rejel", ttsAudio: "راس، عينين، يد، رجل", lat: "ras" }
         ]
       },
       {
@@ -199,16 +200,16 @@
         lessonsCount: 50,
         themes: "Verbes passés/futur, directions, shopping, émotions, vêtements, professions, loisirs, urgences, social",
         subThemes: [
-          { title: "Verbes au Passé Simple", mediaSource: "Récit du weekend", mediaDesc: "Activités passées entre amis.", vocab: "Mchit l l-khedma w klit tajine", ar: "مشيت للخدمة وكليت طاجين", lat: "mchit" },
-          { title: "Le Futur avec Ghadi", mediaSource: "Agence de Voyage", mediaDesc: "Réservation de départ pour le lendemain.", vocab: "Ghadi nssafar l Marrakech ghedda", ar: "غادي نسافر لمراكش غدا", lat: "ghadi nssafar" },
-          { title: "Demander la Direction", mediaSource: "Centre-ville Tanger", mediaDesc: "Orientation pour trouver la gare ferroviaire.", vocab: "Fin jat la gare d l-qtar 3afak ?", ar: "فين جات لاڭار د لقطار عافاك ؟", lat: "fin jat" },
-          { title: "Shopping & Négociation", mediaSource: "Souk Agadir", mediaDesc: "Discussion sur le tarif au kilo.", vocab: "Bch-hal had s-sel3a ? Qess lina chwiya", ar: "بشحال هاد السلعة ؟ نقص لينا شوية", lat: "bch-hal" },
-          { title: "Exprimer ses Émotions", mediaSource: "Témoignage Radio", mediaDesc: "Partage sur la fatigue et la joie.", vocab: "Farhan bzaf walakin 3eyan chwiya", ar: "فرحان بزاف ولكن عيان شوية", lat: "farhan" },
-          { title: "Vêtements & Tailles", mediaSource: "Boutique Prêt-à-porter", mediaDesc: "Essayage de chemises et pantalons.", vocab: "Qamija byda, serwal jdid, sbbat", ar: "قميجة بيضة، سروال جديد، صباط", lat: "qamija" },
-          { title: "Professions & Métiers", mediaSource: "Reportage Métiers", mediaDesc: "Présentation des métiers de santé et artisanat.", vocab: "Tbib f s-sbitar, oustad, najjar", ar: "طبيب فالصبيطار، أوستاد، نجار", lat: "tbib" },
-          { title: "Loisirs & Sorties", mediaSource: "Chronique Sportive", mediaDesc: "Ambiance match de quartier et sorties plage.", vocab: "L-kora f t-tiran, mchina l la plage", ar: "الكرة فالتيغان، مشينا للبلاج", lat: "l-kora" },
-          { title: "Urgences & Santé", mediaSource: "Appel Médical", mediaDesc: "Description de symptômes de fièvre.", vocab: "Rasi kay-derni w fiya skhana", ar: "راسي كايضرني وفيا السخانة", lat: "rasi" },
-          { title: "Formules Sociales", mediaSource: "Célébration Familiale", mediaDesc: "Formules polies de remerciement et bénédiction.", vocab: "Tbarkellah 3lik, lah y-hafdek w y-khellik", ar: "تبارك الله عليك، الله يحفظك ويخليك", lat: "tbarkellah" }
+          { title: "Verbes au Passé Simple", mediaSource: "Récit du weekend", mediaDesc: "Activités passées entre amis.", vocab: "Mchit l l-khedma w klit tajine", ttsAudio: "مشيت للخدمة وكليت طاجين", lat: "mchit" },
+          { title: "Le Futur avec Ghadi", mediaSource: "Agence de Voyage", mediaDesc: "Réservation de départ pour le lendemain.", vocab: "Ghadi nssafar l Marrakech ghedda", ttsAudio: "غادي نسافر لمراكش غدا", lat: "ghadi nssafar" },
+          { title: "Demander la Direction", mediaSource: "Centre-ville Tanger", mediaDesc: "Orientation pour trouver la gare ferroviaire.", vocab: "Fin jat la gare d l-qtar 3afak ?", ttsAudio: "فين جات لاڭار د لقطار عافاك ؟", lat: "fin jat" },
+          { title: "Shopping & Négociation", mediaSource: "Souk Agadir", mediaDesc: "Discussion sur le tarif au kilo.", vocab: "Bch-hal had s-sel3a ? Qess lina chwiya", ttsAudio: "بشحال هاد السلعة ؟ نقص لينا شوية", lat: "bch-hal" },
+          { title: "Exprimer ses Émotions", mediaSource: "Témoignage Radio", mediaDesc: "Partage sur la fatigue et la joie.", vocab: "Farhan bzaf walakin 3eyan chwiya", ttsAudio: "فرحان بزاف ولكن عيان شوية", lat: "farhan" },
+          { title: "Vêtements & Tailles", mediaSource: "Boutique Prêt-à-porter", mediaDesc: "Essayage de chemises et pantalons.", vocab: "Qamija byda, serwal jdid, sbbat", ttsAudio: "قميجة بيضة، سروال جديد، صباط", lat: "qamija" },
+          { title: "Professions & Métiers", mediaSource: "Reportage Métiers", mediaDesc: "Présentation des métiers de santé et artisanat.", vocab: "Tbib f s-sbitar, oustad, najjar", ttsAudio: "طبيب فالصبيطار، أوستاد، نجار", lat: "tbib" },
+          { title: "Loisirs & Sorties", mediaSource: "Chronique Sportive", mediaDesc: "Ambiance match de quartier et sorties plage.", vocab: "L-kora f t-tiran, mchina l la plage", ttsAudio: "الكرة فالتيغان، مشينا للبلاج", lat: "l-kora" },
+          { title: "Urgences & Santé", mediaSource: "Appel Médical", mediaDesc: "Description de symptômes de fièvre.", vocab: "Rasi kay-derni w fiya skhana", ttsAudio: "راسي كايضرني وفيا السخانة", lat: "rasi" },
+          { title: "Formules Sociales", mediaSource: "Célébration Familiale", mediaDesc: "Formules polies de remerciement et bénédiction.", vocab: "Tbarkellah 3lik, lah y-hafdek w y-khellik", ttsAudio: "تبارك الله عليك، الله يحفظك ويخليك", lat: "tbarkellah" }
         ]
       },
       {
@@ -217,16 +218,16 @@
         lessonsCount: 50,
         themes: "Transports, restaurant, expressions, dialogues, météo, santé, voyage, téléphone, fêtes, argent",
         subThemes: [
-          { title: "Grand Taxi & Trajets", mediaSource: "Station Taxi", mediaDesc: "Négociation d'une course rapide.", vocab: "Blassa l Casa 3afak, khlless 3liya", ar: "بلاصة لكازا عافاك، خلّص عليا", lat: "blassa" },
-          { title: "Commander au Restaurant", mediaSource: "Restaurant Grillades", mediaDesc: "Commande de plats variés et thé.", vocab: "Jib lina mechaoui, chelada w barad atay", ar: "جيب لينا مشاوي، شلاضة وبراد أتاي", lat: "jib lina" },
-          { title: "Expressions du Quotidien", mediaSource: "Talk-show Radio", mediaDesc: "Réaction calme face aux imprévus.", vocab: "Hanya ma kayn mouchkil, kolchi mzyan", ar: "هانية ما كاين مشكل، كولشي مزيان", lat: "hanya" },
-          { title: "Dialogues Spontanés", mediaSource: "Échange de Rue", mediaDesc: "Discussion spontanée sur un sujet local.", vocab: "Chouf m3aya had l-qadiya ki dayra", ar: "شوف معايا هاد القضية كي دايرة", lat: "chouf m3aya" },
-          { title: "Météo & Saisons", mediaSource: "Bulletin Météo", mediaDesc: "Annonce de vague de chaleur.", vocab: "L-hal skhoun kayn s-sehd f sif", ar: "الحال سخون كاين الصهد ف الصيف", lat: "s-sehd" },
-          { title: "Consultation Médicale", mediaSource: "Cabinet Généraliste", mediaDesc: "Description précise de douleurs gastriques.", vocab: "L-kerch kat-derni men l-bareh f lil", ar: "الكرش كاتضرني من البارح ف الليل", lat: "l-kerch" },
-          { title: "Récits de Voyage Détaillés", mediaSource: "Carnet de Route", mediaDesc: "Traversée du Sud et étapes en auberge.", vocab: "Dozna 3la Merzouga w drna f d-drwb", ar: "دزنا على مرزوكة ودرنا ف الدروب", lat: "dozna" },
-          { title: "Appels Téléphoniques", mediaSource: "Standard Téléphonique", mediaDesc: "Prise de rendez-vous médical par téléphone.", vocab: "Allo, 3afak bghit rendezvous m3a t-tbib", ar: "ألو، عافاك بغيت رونديفو مع الطبيب", lat: "rendezvous" },
-          { title: "Vœux & Fêtes Religieuses", mediaSource: "Émission Aïd", mediaDesc: "Échange de vœux traditionnels en direct.", vocab: "3wacher mabrouka, t3eydo w t3awdo", ar: "عواشر مبروكة، تعيدو وتعاودو", lat: "3wacher" },
-          { title: "Banque & Change", mediaSource: "Guichet Bancaire", mediaDesc: "Conversion d'euros et retrait d'espèces.", vocab: "Bghit nssref l-euro w n-jib l-flous", ar: "بغيت نصرف الأورو ونجيب الفلوس", lat: "nssref" }
+          { title: "Grand Taxi & Trajets", mediaSource: "Station Taxi", mediaDesc: "Négociation d'une course rapide.", vocab: "Blassa l Casa 3afak, khlless 3liya", ttsAudio: "بلاصة لكازا عافاك، خلّص عليا", lat: "blassa" },
+          { title: "Commander au Restaurant", mediaSource: "Restaurant Grillades", mediaDesc: "Commande de plats variés et thé.", vocab: "Jib lina mechaoui, chelada w barad atay", ttsAudio: "جيب لينا مشاوي، شلاضة وبراد أتاي", lat: "jib lina" },
+          { title: "Expressions du Quotidien", mediaSource: "Talk-show Radio", mediaDesc: "Réaction calme face aux imprévus.", vocab: "Hanya ma kayn mouchkil, kolchi mzyan", ttsAudio: "هانية ما كاين مشكل، كولشي مزيان", lat: "hanya" },
+          { title: "Dialogues Spontanés", mediaSource: "Échange de Rue", mediaDesc: "Discussion spontanée sur un sujet local.", vocab: "Chouf m3aya had l-qadiya ki dayra", ttsAudio: "شوف معايا هاد القضية كي دايرة", lat: "chouf m3aya" },
+          { title: "Météo & Saisons", mediaSource: "Bulletin Météo", mediaDesc: "Annonce de vague de chaleur.", vocab: "L-hal skhoun kayn s-sehd f sif", ttsAudio: "الحال سخون كاين الصهد ف الصيف", lat: "s-sehd" },
+          { title: "Consultation Médicale", mediaSource: "Cabinet Généraliste", mediaDesc: "Description précise de douleurs gastriques.", vocab: "L-kerch kat-derni men l-bareh f lil", ttsAudio: "الكرش كاتضرني من البارح ف الليل", lat: "l-kerch" },
+          { title: "Récits de Voyage Détaillés", mediaSource: "Carnet de Route", mediaDesc: "Traversée du Sud et étapes en auberge.", vocab: "Dozna 3la Merzouga w drna f d-drwb", ttsAudio: "دزنا على مرزوكة ودرنا ف الدروب", lat: "dozna" },
+          { title: "Appels Téléphoniques", mediaSource: "Standard Téléphonique", mediaDesc: "Prise de rendez-vous médical par téléphone.", vocab: "Allo, 3afak bghit rendezvous m3a t-tbib", ttsAudio: "ألو، عافاك بغيت رونديفو مع الطبيب", lat: "rendezvous" },
+          { title: "Vœux & Fêtes Religieuses", mediaSource: "Émission Aïd", mediaDesc: "Échange de vœux traditionnels en direct.", vocab: "3wacher mabrouka, t3eydo w t3awdo", ttsAudio: "عواشر مبروكة، تعيدو وتعاودو", lat: "3wacher" },
+          { title: "Banque & Change", mediaSource: "Guichet Bancaire", mediaDesc: "Conversion d'euros et retrait d'espèces.", vocab: "Bghit nssref l-euro w n-jib l-flous", ttsAudio: "بغيت نصرف الأورو ونجيب الفلوس", lat: "nssref" }
         ]
       },
       {
@@ -235,16 +236,16 @@
         lessonsCount: 50,
         themes: "Argot, subjonctif, culture, expressions complexes, négation, passé/futur, conditionnel, médias, business, art",
         subThemes: [
-          { title: "Argot Urbain Moderne", mediaSource: "Hit Radio (Momo)", mediaDesc: "Échange à fort débit d'argot urbain.", vocab: "Nadi, m9wed, nayda f Casa l-yoma", ar: "ناضي، نايضة ف كازا اليوم", lat: "nadi" },
-          { title: "Subjonctif & Hypothèses", mediaSource: "Podcast Société", mediaDesc: "Hypothèses conditionnelles sur le passé.", vocab: "Koun 3reft koun jit bekri m3akom", ar: "كون عرفت كون جيت بكري معاكم", lat: "koun 3reft" },
-          { title: "Traditions & Coutumes", mediaSource: "Chronique Culture", mediaDesc: "Explication des rituels de cérémonies.", vocab: "L-3ada w t-taqalid d l-3erss l-maghribi", ar: "العادة والتقاليد د العرس المغربي", lat: "taqalid" },
-          { title: "Expressions Figurées Complexes", mediaSource: "Interview Artiste", mediaDesc: "Tournures métaphoriques familières.", vocab: "Dreb 3la had l-mawdo3 ma bqatch fih", ar: "ضرب على هاد الموضوع ما بقاتش فيه", lat: "dreb 3la" },
-          { title: "Négation Renforcée", mediaSource: "Témoignage Direct", mediaDesc: "Négation catégorique avec ma3emmer.", vocab: "Ma-3emmerni cheft bhal had t-tessrof", ar: "ماعمرني شفت بحال هاد التصرف", lat: "ma-3emmerni" },
-          { title: "Temps Composés & Narrations", mediaSource: "Récit de Vie", mediaDesc: "Narration d'habitudes passées prolongées.", vocab: "Kan kay-khdem mzyan qbel ma y-ssafar", ar: "كان كايخدم مزيان قبل ما يسافر", lat: "kan kay-khdem" },
-          { title: "Conditionnel Passé", mediaSource: "Entretien Professionnel", mediaDesc: "Expression d'exigences préalables non remplies.", vocab: "Kan khassk t3lemna bach n-wejdou", ar: "كان خاصك تعلمنا باش نوجدوا", lat: "kan khassk" },
-          { title: "Vocabulaire des Médias", mediaSource: "Flash Info", mediaDesc: "Synthèse de l'actualité nationale.", vocab: "L-akhbar d l-yom f l-maghrib w l-3alam", ar: "الأخبار د اليوم فالمغرب والعالم", lat: "l-akhbar" },
-          { title: "Affaires & Contrats", mediaSource: "Négociation Entreprise", mediaDesc: "Validation des clauses contractuelles.", vocab: "Khdmna contrat s-seh w tfahmna", ar: "خدمنا كونطرا الصحيح وتفاهمنا", lat: "contrat" },
-          { title: "Cinéma & Humour", mediaSource: "Critique Cinéma", mediaDesc: "Analyse du ton satirique d'un film.", vocab: "L-film fih comedia wa3ra w tmetil nadi", ar: "الفيلم فيه كوميديا واعرة وتمثيل ناضي", lat: "wa3ra" }
+          { title: "Argot Urbain Moderne", mediaSource: "Hit Radio (Momo)", mediaDesc: "Échange à fort débit d'argot urbain.", vocab: "Nadi, m9wed, nayda f Casa l-yoma", ttsAudio: "ناضي، نايضة ف كازا اليوم", lat: "nadi" },
+          { title: "Subjonctif & Hypothèses", mediaSource: "Podcast Société", mediaDesc: "Hypothèses conditionnelles sur le passé.", vocab: "Koun 3reft koun jit bekri m3akom", ttsAudio: "كون عرفت كون جيت بكري معاكم", lat: "koun 3reft" },
+          { title: "Traditions & Coutumes", mediaSource: "Chronique Culture", mediaDesc: "Explication des rituels de cérémonies.", vocab: "L-3ada w t-taqalid d l-3erss l-maghribi", ttsAudio: "العادة والتقاليد د العرس المغربي", lat: "taqalid" },
+          { title: "Expressions Figurées Complexes", mediaSource: "Interview Artiste", mediaDesc: "Tournures métaphoriques familières.", vocab: "Dreb 3la had l-mawdo3 ma bqatch fih", ttsAudio: "ضرب على هاد الموضوع ما بقاتش فيه", lat: "dreb 3la" },
+          { title: "Négation Renforcée", mediaSource: "Témoignage Direct", mediaDesc: "Négation catégorique avec ma3emmer.", vocab: "Ma-3emmerni cheft bhal had t-tessrof", ttsAudio: "ماعمرني شفت بحال هاد التصرف", lat: "ma-3emmerni" },
+          { title: "Temps Composés & Narrations", mediaSource: "Récit de Vie", mediaDesc: "Narration d'habitudes passées prolongées.", vocab: "Kan kay-khdem mzyan qbel ma y-ssafar", ttsAudio: "كان كايخدم مزيان قبل ما يسافر", lat: "kan kay-khdem" },
+          { title: "Conditionnel Passé", mediaSource: "Entretien Professionnel", mediaDesc: "Expression d'exigences préalables non remplies.", vocab: "Kan khassk t3lemna bach n-wejdou", ttsAudio: "كان خاصك تعلمنا باش نوجدوا", lat: "kan khassk" },
+          { title: "Vocabulaire des Médias", mediaSource: "Flash Info", mediaDesc: "Synthèse de l'actualité nationale.", vocab: "L-akhbar d l-yom f l-maghrib w l-3alam", ttsAudio: "الأخبار د اليوم فالمغرب والعالم", lat: "l-akhbar" },
+          { title: "Affaires & Contrats", mediaSource: "Négociation Entreprise", mediaDesc: "Validation des clauses contractuelles.", vocab: "Khdmna contrat s-seh w tfahmna", ttsAudio: "خدمنا كونطرا الصحيح وتفاهمنا", lat: "contrat" },
+          { title: "Cinéma & Humour", mediaSource: "Critique Cinéma", mediaDesc: "Analyse du ton satirique d'un film.", vocab: "L-film fih comedia wa3ra w tmetil nadi", ttsAudio: "الفيلم فيه كوميديا واعرة وتمثيل ناضي", lat: "wa3ra" }
         ]
       },
       {
@@ -253,16 +254,16 @@
         lessonsCount: 50,
         themes: "Humour, débats, narration, régional, philosophie, poésie, politique, économie, littérature, sagesse populaire",
         subThemes: [
-          { title: "Second Degré & Sous-entendus", mediaSource: "Stand-up Marocain", mediaDesc: "Punchlines et sous-entendus imagés.", vocab: "Kay-dreb l-ma3na b d-dehk w l-fenn", ar: "كايضرب المعنى بالضحك والفن", lat: "l-ma3na" },
-          { title: "Débats Contradictoires", mediaSource: "Débat Économique", mediaDesc: "Confrontation d'arguments socio-économiques.", vocab: "Men jihti, had l-qadiya fiha w fiha", ar: "من جهتي، هاد القضية فيها وفيها", lat: "men jihti" },
-          { title: "Storytelling Ancien", mediaSource: "Place Jemaa el-Fna", mediaDesc: "Introduction traditionnelle des conteurs.", vocab: "Kan ya ma kan f qdim zman w salif l-3asr", ar: "كان يا ما كان فقطيم الزمان وسالف العصر", lat: "kan ya ma kan" },
-          { title: "Dialectes Régionaux", mediaSource: "Interview Chamal / Nord", mediaDesc: "Spécificités lexicales du parler du Nord.", vocab: "Chni kat-3mel a 3ayel f Tangis ?", ar: "شني كادعمل أ عايل ف طنجيس ؟", lat: "chni" },
-          { title: "Philosophie Populaire", mediaSource: "Discussion Littéraire", mediaDesc: "Réflexion sur le destin et les aléas de la vie.", vocab: "D-dnya ghatemchi w tji b l-qdar", ar: "الدنيا غاتمشي وتجي بالقدر", lat: "d-dnya" },
-          { title: "Poésie Melhoun & Zajal", mediaSource: "Récitation Traditionnelle", mediaDesc: "Structure poétique et rimes en Melhoun.", vocab: "Klam l-mouzon w l-hikma f l-qssida", ar: "كلام الموزون والحكمة فالقصيدة", lat: "mouzon" },
-          { title: "Discours Politique", mediaSource: "Tribune Parlementaire", mediaDesc: "Terminologie sur la citoyenneté et réformes.", vocab: "L-mowatana, l-islahat w l-hoqouq", ar: "المواطنة، الإصلاحات والحقوق", lat: "islahat" },
-          { title: "Macroéconomie & Marchés", mediaSource: "Revue Économique", mediaDesc: "Projets de développement et investissements.", vocab: "L-istithmar, l-iqtisad w l-machari3", ar: "الاستثمار، الاقتصاد والمشاريع", lat: "iqtisad" },
-          { title: "Légendes & Mythes", mediaSource: "Patrimoine Oral", mediaDesc: "Mythes et croyances populaires d'autrefois.", vocab: "Hikayat n-nas d zman w l-asatir", ar: "حكايات الناس د زمان والأساطير", lat: "hikayat" },
-          { title: "Proverbes & Sagesse", mediaSource: "Sagesse Ancestrale", mediaDesc: "Explication de proverbes anciens applicables aujourd'hui.", vocab: "Li fat mat w li jay 3end lah", ar: "اللي فات مات واللي جاي عند الله", lat: "li fat mat" }
+          { title: "Second Degré & Sous-entendus", mediaSource: "Stand-up Marocain", mediaDesc: "Punchlines et sous-entendus imagés.", vocab: "Kay-dreb l-ma3na b d-dehk w l-fenn", ttsAudio: "كايضرب المعنى بالضحك والفن", lat: "l-ma3na" },
+          { title: "Débats Contradictoires", mediaSource: "Débat Économique", mediaDesc: "Confrontation d'arguments socio-économiques.", vocab: "Men jihti, had l-qadiya fiha w fiha", ttsAudio: "من جهتي، هاد القضية فيها وفيها", lat: "men jihti" },
+          { title: "Storytelling Ancien", mediaSource: "Place Jemaa el-Fna", mediaDesc: "Introduction traditionnelle des conteurs.", vocab: "Kan ya ma kan f qdim zman w salif l-3asr", ttsAudio: "كان يا ما كان فقطيم الزمان وسالف العصر", lat: "kan ya ma kan" },
+          { title: "Dialectes Régionaux", mediaSource: "Interview Chamal / Nord", mediaDesc: "Spécificités lexicales du parler du Nord.", vocab: "Chni kat-3mel a 3ayel f Tangis ?", ttsAudio: "شني كادعمل أ عايل ف طنجيس ؟", lat: "chni" },
+          { title: "Philosophie Populaire", mediaSource: "Discussion Littéraire", mediaDesc: "Réflexion sur le destin et les aléas de la vie.", vocab: "D-dnya ghatemchi w tji b l-qdar", ttsAudio: "الدنيا غاتمشي وتجي بالقدر", lat: "d-dnya" },
+          { title: "Poésie Melhoun & Zajal", mediaSource: "Récitation Traditionnelle", mediaDesc: "Structure poétique et rimes en Melhoun.", vocab: "Klam l-mouzon w l-hikma f l-qssida", ttsAudio: "كلام الموزون والحكمة فالقصيدة", lat: "mouzon" },
+          { title: "Discours Politique", mediaSource: "Tribune Parlementaire", mediaDesc: "Terminologie sur la citoyenneté et réformes.", vocab: "L-mowatana, l-islahat w l-hoqouq", ttsAudio: "المواطنة، الإصلاحات والحقوق", lat: "islahat" },
+          { title: "Macroéconomie & Marchés", mediaSource: "Revue Économique", mediaDesc: "Projets de développement et investissements.", vocab: "L-istithmar, l-iqtisad w l-machari3", ttsAudio: "الاستثمار، الاقتصاد والمشاريع", lat: "iqtisad" },
+          { title: "Légendes & Mythes", mediaSource: "Patrimoine Oral", mediaDesc: "Mythes et croyances populaires d'autrefois.", vocab: "Hikayat n-nas d zman w l-asatir", ttsAudio: "حكايات الناس د زمان والأساطير", lat: "hikayat" },
+          { title: "Proverbes & Sagesse", mediaSource: "Sagesse Ancestrale", mediaDesc: "Explication de proverbes anciens applicables aujourd'hui.", vocab: "Li fat mat w li jay 3end lah", ttsAudio: "اللي فات مات واللي جاي عند الله", lat: "li fat mat" }
         ]
       }
     ];
@@ -277,7 +278,8 @@
           "Le contrat est déjà validé sans problème"
         ],
         answer: 1,
-        ar: "هاد الخدمة فيها إنّ وخواتها",
+        latPhrase: "Had l-khedma fiha inna w khawat-ha",
+        ttsAudio: "هاد الخدمة فيها إنّ وخواتها",
         explanation: "'Fiha inna' exprime la méfiance face à une situation suspecte."
       },
       {
@@ -289,7 +291,8 @@
           "Il veut reporter le rendez-vous"
         ],
         answer: 1,
-        ar: "ما تبقاش تخلّط شعبان مع رمضان",
+        latPhrase: "Ma t-bqa-ch t-khellat ch-cha3ban m3a remdan !",
+        ttsAudio: "ما تبقاش تخلّط شعبان مع رمضان",
         explanation: "Expression classique signifiant 'ne mélange pas tout'."
       },
       {
@@ -301,7 +304,8 @@
           "Attention aux piqûres d'abeilles"
         ],
         answer: 1,
-        ar: "اللي بغا العسل يصبر لقريص النحل",
+        latPhrase: "Li bgha l-3ssel y-ssber l qris n-nhel",
+        ttsAudio: "اللي بغا العسل يصبر لقريص النحل",
         explanation: "Équivalent de 'on n'a rien sans rien'."
       },
       {
@@ -313,7 +317,8 @@
           "Mchit l l-khedma bekri l-yoma"
         ],
         answer: 0,
-        ar: "بركة من الدّهين، gول نيشان شنو بغيتي",
+        latPhrase: "Baraka men d-dhan, goul nichan chnou bghiti",
+        ttsAudio: "بركة من الدّهين، gول نيشان شنو بغيتي",
         explanation: "'D-dhan' désigne la flatterie intéressée."
       }
     ];
@@ -331,30 +336,30 @@
           mediaSource: theme.mediaSource,
           mediaDesc: theme.mediaDesc,
           mediaVocab: theme.vocab,
-          mediaAr: theme.ar,
+          ttsAudio: theme.ttsAudio,
           questions: [
             {
               type: "quiz",
               prompt: `Traduire / Comprendre pour [${lvl.code}] : "${theme.title}"`,
               options: [theme.vocab, "Ma-fhemtch had l-hdra", "Gha kay-kherbeq f l-klam", "Fin ghadi daba"],
               answer: 0,
-              arabic: theme.ar,
-              tts: theme.vocab
+              displayLat: theme.vocab,
+              tts: theme.ttsAudio
             },
             {
               type: "dictation",
               prompt: `Écoute l'extrait et écris le terme clé en transcription (3arabizi) :`,
               answer: theme.lat,
-              arabic: theme.ar,
-              tts: theme.vocab
+              displayLat: theme.vocab,
+              tts: theme.ttsAudio
             },
             {
               type: "reorder",
               prompt: `Reconstitue la phrase exacte entendue dans l'extrait :`,
               tokens: theme.vocab.split(' '),
               correct: theme.vocab,
-              arabic: theme.ar,
-              tts: theme.vocab
+              displayLat: theme.vocab,
+              tts: theme.ttsAudio
             }
           ]
         });
@@ -363,8 +368,8 @@
     });
 
     // State
-    let userMistakes = JSON.parse(localStorage.getItem('darija_mistakes_clean') || '[]');
-    let completedLessons = JSON.parse(localStorage.getItem('darija_completed_clean') || '[]');
+    let userMistakes = JSON.parse(localStorage.getItem('darija_mistakes_hd_voice') || '[]');
+    let completedLessons = JSON.parse(localStorage.getItem('darija_completed_hd_voice') || '[]');
     let currentSession = null;
     let currentIndex = 0;
     let isReviewMode = false;
@@ -372,14 +377,40 @@
     let c2TimerInterval = null;
     let c2TimeLeft = 5.0;
 
+    // --- MOTEUR AUDIO HD AMÉLIORÉ ---
     function playAudio(text) {
+      // 1. Essai avec ResponsiveVoice HD (très naturel en arabe)
+      if (typeof responsiveVoice !== 'undefined' && responsiveVoice.voiceSupport()) {
+        responsiveVoice.cancel();
+        responsiveVoice.speak(text, "Arabic Female", { pitch: 1, rate: 0.9 });
+        return;
+      }
+
+      // 2. Fallback Web Speech API avec sélection de voix naturelle
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'ar-SA';
-        u.rate = 0.85;
+        u.rate = 0.88;
+        
+        const voices = window.speechSynthesis.getVoices();
+        // Cherche en priorité les voix arabes naturelles (Google, Apple, Microsoft)
+        const bestVoice = voices.find(v => (v.lang.startsWith('ar') || v.lang === 'ar-MA' || v.lang === 'ar-SA') && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Siri') || v.name.includes('Maged') || v.name.includes('Tarik') || v.name.includes('Laila')))
+                       || voices.find(v => v.lang.startsWith('ar'));
+        
+        if (bestVoice) {
+          u.voice = bestVoice;
+        } else {
+          u.lang = 'ar-SA';
+        }
         window.speechSynthesis.speak(u);
       }
+    }
+
+    // Précharge les voix
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
     }
 
     function switchTab(tab) {
@@ -469,7 +500,7 @@
           <div class="p-3.5 bg-zinc-950 rounded-lg border border-zinc-800">
             <div class="text-[11px] text-zinc-400 font-medium mb-1">Mise en situation spontanée :</div>
             <div class="text-xs sm:text-sm font-medium text-zinc-200 leading-relaxed">${item.situation}</div>
-            <div class="text-sm text-right font-arabic text-zinc-100 font-bold mt-1.5">${item.ar}</div>
+            <div class="text-sm font-mono text-zinc-100 font-bold mt-2">${item.latPhrase}</div>
           </div>
 
           <div class="grid gap-2">
@@ -544,7 +575,7 @@
         mediaSource: lesson.mediaSource,
         mediaDesc: lesson.mediaDesc,
         mediaVocab: lesson.mediaVocab,
-        mediaAr: lesson.mediaAr,
+        ttsAudio: lesson.ttsAudio,
         questions: [...lesson.questions]
       };
       currentIndex = 0;
@@ -561,7 +592,7 @@
         mediaSource: "Erreurs enregistrées",
         mediaDesc: "Révise tes erreurs pour atteindre 100% de complétion.",
         mediaVocab: "Moroccan Darija Review",
-        mediaAr: "مراجعة الأخطاء",
+        ttsAudio: "مراجعة الأخطاء",
         questions: [...userMistakes]
       };
       currentIndex = 0;
@@ -579,8 +610,7 @@
       document.getElementById('immersion-tag').innerText = currentSession.mediaSource;
       document.getElementById('immersion-desc').innerText = currentSession.mediaDesc;
       document.getElementById('immersion-sample-lat').innerText = currentSession.mediaVocab;
-      document.getElementById('immersion-sample-ar').innerText = currentSession.mediaAr;
-      document.getElementById('immersion-play-btn').onclick = () => playAudio(currentSession.mediaAr);
+      document.getElementById('immersion-play-btn').onclick = () => playAudio(currentSession.ttsAudio);
 
       renderQuestion();
     }
@@ -595,9 +625,9 @@
       const box = document.getElementById('exercise-box');
       document.getElementById('ex-progress').style.width = `${(currentIndex / currentSession.questions.length) * 100}%`;
 
-      let audioBtn = q.arabic ? `
-        <button onclick="playAudio('${q.arabic}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded-md text-xs font-medium text-zinc-300 hover:text-white transition mb-3">
-          <i class="fa-solid fa-volume-high text-xs"></i> Écouter (${q.tts})
+      let audioBtn = q.tts ? `
+        <button onclick="playAudio('${q.tts}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded-md text-xs font-medium text-zinc-300 hover:text-white transition mb-3">
+          <i class="fa-solid fa-volume-high text-xs"></i> Écouter la voix HD
         </button>
       ` : '';
 
@@ -633,7 +663,7 @@
         <div>
           ${audioBtn}
           <div class="text-xs font-medium text-zinc-200 mb-1">${q.prompt}</div>
-          ${q.arabic ? `<div class="text-sm text-right text-zinc-100 font-arabic pb-1">${q.arabic}</div>` : ''}
+          <div class="text-sm font-mono text-zinc-100 font-semibold pb-1">${q.displayLat}</div>
         </div>
         ${body}
         <div id="feedback" class="hidden p-2.5 rounded-lg text-xs font-medium mt-2"></div>
@@ -652,13 +682,13 @@
     function logMistake(q) {
       if (!userMistakes.some(m => m.prompt === q.prompt)) {
         userMistakes.push(q);
-        localStorage.setItem('darija_mistakes_clean', JSON.stringify(userMistakes));
+        localStorage.setItem('darija_mistakes_hd_voice', JSON.stringify(userMistakes));
       }
       updateMistakeCounter();
     }
     function removeMistake(q) {
       userMistakes = userMistakes.filter(m => m.prompt !== q.prompt);
-      localStorage.setItem('darija_mistakes_clean', JSON.stringify(userMistakes));
+      localStorage.setItem('darija_mistakes_hd_voice', JSON.stringify(userMistakes));
       updateMistakeCounter();
     }
     function updateMistakeCounter() {
@@ -684,7 +714,7 @@
           if (!isReviewMode && currentSession.id) {
             if (!completedLessons.includes(currentSession.id)) {
               completedLessons.push(currentSession.id);
-              localStorage.setItem('darija_completed_clean', JSON.stringify(completedLessons));
+              localStorage.setItem('darija_completed_hd_voice', JSON.stringify(completedLessons));
             }
           }
           document.getElementById('exercise-box').innerHTML = `
@@ -740,6 +770,7 @@
   </script>
 </body>
 </html>
+
 
 
 
