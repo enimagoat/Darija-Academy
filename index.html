@@ -7,172 +7,168 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .font-arabic { font-family: 'Amiri', serif; }
-    .custom-scroll::-webkit-scrollbar { width: 5px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .font-arabic { font-family: 'Noto Sans Arabic', sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 4px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+<body class="bg-[#09090b] text-zinc-200 min-h-screen flex flex-col antialiased selection:bg-zinc-700 selection:text-white">
 
-  <!-- Header Sobre & Moderne -->
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+  <!-- Header Minimaliste -->
+  <header class="border-b border-zinc-800/80 bg-[#09090b]/80 backdrop-blur-md sticky top-0 z-50">
     <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
       <div class="flex items-center space-x-3 cursor-pointer" onclick="showTableView()">
-        <div class="w-8 h-8 bg-emerald-500/10 border border-emerald-500/30 rounded-lg flex items-center justify-center font-bold text-sm text-emerald-400 font-arabic">
+        <div class="w-7 h-7 bg-zinc-800 text-zinc-100 rounded-md flex items-center justify-center font-bold text-xs font-arabic border border-zinc-700">
           د
         </div>
-        <div>
-          <span class="text-sm font-bold tracking-tight text-white block leading-none">Darija Mastery</span>
-          <span class="text-[10px] text-slate-400 font-medium">A1 ➔ C2 Bilingue</span>
+        <div class="flex items-baseline space-x-2">
+          <span class="text-sm font-semibold tracking-tight text-white">Darija Mastery</span>
+          <span class="text-[11px] text-zinc-500 hidden sm:inline">A1 ➔ C2</span>
         </div>
       </div>
 
       <div class="flex items-center space-x-2 text-xs">
-        <button onclick="switchTab('bilingual')" id="bilingual-nav-btn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg text-emerald-400 font-semibold transition flex items-center gap-1.5">
-          <i class="fa-solid fa-crown text-amber-400"></i>
-          <span>Bilingue C2</span>
+        <button onclick="switchTab('bilingual')" id="bilingual-nav-btn" class="px-2.5 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 rounded-lg text-zinc-300 font-medium transition flex items-center gap-1.5">
+          <i class="fa-solid fa-bolt text-amber-400/90 text-[11px]"></i>
+          <span>Épreuve C2</span>
         </button>
 
-        <div class="flex items-center bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800 text-slate-300">
-          <i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1.5"></i>
-          <span id="mistake-counter">0 fautes</span>
+        <div class="flex items-center bg-zinc-900/90 px-2.5 py-1.5 rounded-lg border border-zinc-800 text-zinc-400 font-medium">
+          <i class="fa-solid fa-circle-exclamation text-rose-400 mr-1.5 text-[11px]"></i>
+          <span id="mistake-counter">0 faute</span>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 space-y-6">
+  <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 space-y-5">
 
-    <!-- Review Banner -->
-    <div id="review-banner" class="hidden bg-rose-950/40 border border-rose-900/60 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <!-- Review Banner (Apparaît seulement s'il y a des erreurs) -->
+    <div id="review-banner" class="hidden bg-rose-950/20 border border-rose-900/40 rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center space-x-3 text-center sm:text-left">
-        <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-rotate-left text-sm"></i>
+        <div class="w-7 h-7 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0 border border-rose-500/20">
+          <i class="fa-solid fa-rotate-left text-xs"></i>
         </div>
         <div>
-          <h3 class="text-xs font-bold text-white">Fautes en attente de révision (<span id="banner-mistake-count">0</span>)</h3>
-          <p class="text-[11px] text-slate-400">Révise tes erreurs avant de débuter de nouvelles leçons.</p>
+          <h3 class="text-xs font-semibold text-zinc-200">Fautes à réviser (<span id="banner-mistake-count">0</span>)</h3>
+          <p class="text-[11px] text-zinc-400">Corrige tes erreurs pour débloquer l'accès à l'épreuve C2.</p>
         </div>
       </div>
-      <button onclick="startMistakeReview()" class="w-full sm:w-auto px-4 py-1.5 bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded-lg text-xs transition">
-        Réviser les fautes
+      <button onclick="startMistakeReview()" class="w-full sm:w-auto px-3 py-1.5 bg-rose-900/40 hover:bg-rose-900/60 border border-rose-700/50 text-rose-200 font-medium rounded-lg text-xs transition">
+        Réviser
       </button>
     </div>
 
-    <!-- VIEW 1: Main Table -->
+    <!-- VIEW 1: Main Table (Conforme à ta capture, épuré) -->
     <section id="view-table" class="space-y-3">
-      <div class="flex items-center justify-between px-1 text-xs text-slate-400 font-medium">
-        <span>Programme d'apprentissage</span>
-        <span id="progress-indicator">0/250 validées</span>
+      <div class="flex items-center justify-between px-1 text-xs text-zinc-400">
+        <span class="font-medium text-zinc-300">Niveaux & Parcours</span>
+        <span id="progress-indicator" class="font-mono text-zinc-500">0 / 250 leçons</span>
       </div>
 
-      <div class="border border-slate-800/80 rounded-xl overflow-hidden bg-slate-900/50 shadow-sm">
+      <div class="border border-zinc-800/80 rounded-xl overflow-hidden bg-zinc-900/30">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-slate-800 bg-slate-900/90 text-slate-400 text-xs font-semibold">
-              <th class="py-3.5 px-4 sm:px-6 w-36 sm:w-48">Niveau</th>
-              <th class="py-3.5 px-3 sm:px-4 w-20 text-center">Leçons</th>
-              <th class="py-3.5 px-4 sm:px-6">Thèmes couverts</th>
+            <tr class="border-b border-zinc-800/80 bg-zinc-900/60 text-zinc-400 text-xs font-medium">
+              <th class="py-3.5 px-4 sm:px-5 w-36 sm:w-44">Niveau</th>
+              <th class="py-3.5 px-3 sm:px-4 w-16 text-center">Leçons</th>
+              <th class="py-3.5 px-4 sm:px-5">Thèmes couverts</th>
             </tr>
           </thead>
-          <tbody id="table-body" class="divide-y divide-slate-800/60 text-xs text-slate-300">
+          <tbody id="table-body" class="divide-y divide-zinc-800/50 text-xs text-zinc-300">
             <!-- Injected by JS -->
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- VIEW 2: 50 Lessons List -->
-    <section id="view-level-detail" class="hidden space-y-4">
-      <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-        <button onclick="showTableView()" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+    <!-- VIEW 2: 50 Lessons Level Selection -->
+    <section id="view-level-detail" class="hidden space-y-3">
+      <div class="flex items-center justify-between pb-2 border-b border-zinc-800/80">
+        <button onclick="showTableView()" class="text-xs text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5 transition">
           <i class="fa-solid fa-chevron-left text-[10px]"></i> Retour aux niveaux
         </button>
-        <span id="detail-level-name" class="text-xs font-bold text-slate-200"></span>
+        <span id="detail-level-name" class="text-xs font-semibold text-zinc-200"></span>
       </div>
-      <div id="lessons-list" class="grid gap-2 max-h-[600px] overflow-y-auto pr-1 custom-scroll">
+      <div id="lessons-list" class="grid gap-2 max-h-[620px] overflow-y-auto pr-1 custom-scroll">
         <!-- Injected by JS -->
       </div>
     </section>
 
     <!-- VIEW 3: BILINGUAL C2 EXAM -->
     <section id="view-bilingual" class="hidden space-y-4">
-      <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-        <button onclick="showTableView()" class="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+      <div class="flex items-center justify-between pb-2 border-b border-zinc-800/80">
+        <button onclick="showTableView()" class="text-xs text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5 transition">
           <i class="fa-solid fa-chevron-left text-[10px]"></i> Retour aux niveaux
         </button>
-        <span class="text-xs font-bold text-emerald-400">Épreuve Bilingue C2</span>
+        <span class="text-xs font-semibold text-zinc-300">Épreuve de Spontanéité Bilingue (C2)</span>
       </div>
 
-      <!-- Lock Box -->
-      <div id="bilingual-locked" class="bg-slate-900/60 border border-slate-800 rounded-xl p-6 sm:p-8 text-center space-y-3">
-        <div class="w-12 h-12 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center mx-auto text-lg border border-slate-700">
+      <!-- Lock Notice -->
+      <div id="bilingual-locked" class="border border-zinc-800 rounded-xl p-8 text-center space-y-3 bg-zinc-900/20">
+        <div class="w-10 h-10 rounded-lg bg-zinc-800/80 border border-zinc-700/60 text-zinc-400 flex items-center justify-center mx-auto text-sm">
           <i class="fa-solid fa-lock"></i>
         </div>
-        <h3 class="text-sm font-bold text-white">Épreuve Actuellement Verrouillée</h3>
-        <p class="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">
-          Pour certifier ton bilinguisme réel, termine l'intégralité des <strong>250 leçons</strong> et conserve <strong>0 faute</strong> en révision.
+        <h3 class="text-sm font-semibold text-zinc-100">Épreuve Verrouillée</h3>
+        <p class="text-xs text-zinc-400 max-w-sm mx-auto leading-relaxed">
+          Complète les <strong>250 leçons</strong> et valide <strong>0 faute</strong> en révision pour passer le test de réflexe bilingue.
         </p>
-        <div class="text-xs font-mono text-emerald-400 font-semibold pt-1" id="lock-status-text">0 / 250 leçons</div>
+        <div class="text-xs font-mono text-zinc-400 font-medium" id="lock-status-text">0 / 250 leçons</div>
       </div>
 
       <!-- Unlocked Box -->
-      <div id="bilingual-unlocked" class="hidden space-y-4">
-        <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-5 sm:p-7 space-y-5">
-          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-3">
-            <div>
-              <span class="text-[10px] font-bold text-emerald-400 uppercase bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">Réflexe Spontané</span>
-              <h3 class="text-sm font-bold text-white mt-1">Test d'Improvisation & Nuances</h3>
-            </div>
-            <div class="flex items-center gap-2 font-mono text-xs text-amber-400 bg-slate-950 px-3 py-1 rounded-lg border border-slate-800">
-              <i class="fa-solid fa-stopwatch text-amber-400"></i>
-              <span id="c2-timer">05.00s</span>
-            </div>
+      <div id="bilingual-unlocked" class="hidden border border-zinc-800 rounded-xl p-5 sm:p-6 bg-zinc-900/30 space-y-4">
+        <div class="flex justify-between items-center border-b border-zinc-800/80 pb-3">
+          <div>
+            <span class="text-[10px] font-semibold text-zinc-400 uppercase tracking-wider bg-zinc-800 px-2 py-0.5 rounded">Réflexe Instantané</span>
+            <h3 class="text-xs sm:text-sm font-semibold text-zinc-200 mt-1">Improvisation & Second degré</h3>
           </div>
-          <div id="c2-test-box" class="space-y-4"></div>
+          <div class="flex items-center gap-1.5 font-mono text-xs text-zinc-300 bg-zinc-900 px-2.5 py-1 rounded-md border border-zinc-800">
+            <i class="fa-regular fa-clock text-zinc-400 text-[11px]"></i>
+            <span id="c2-timer">05.00s</span>
+          </div>
         </div>
+        <div id="c2-test-box" class="space-y-4"></div>
       </div>
     </section>
 
-    <!-- VIEW 4: Interactive Exercise Modal -->
-    <section id="view-exercise" class="hidden bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-7 space-y-5 shadow-lg">
+    <!-- VIEW 4: Interactive Lesson Modal with Immersion -->
+    <section id="view-exercise" class="hidden border border-zinc-800 rounded-xl p-5 sm:p-6 bg-zinc-900/40 space-y-5">
       <div class="flex justify-between items-center">
         <div class="flex items-center space-x-2">
-          <span id="ex-level-badge" class="px-2.5 py-0.5 bg-slate-800 text-slate-300 border border-slate-700 rounded text-[11px] font-bold">A1</span>
-          <span id="ex-title" class="text-xs font-semibold text-slate-300"></span>
+          <span id="ex-level-badge" class="px-2 py-0.5 bg-zinc-800 text-zinc-300 border border-zinc-700 rounded text-[11px] font-semibold">A1</span>
+          <span id="ex-title" class="text-xs font-medium text-zinc-300"></span>
         </div>
-        <button onclick="exitExercise()" class="text-slate-500 hover:text-white text-xs">
+        <button onclick="exitExercise()" class="text-zinc-500 hover:text-zinc-300 text-xs p-1">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <!-- Context Immersion Box -->
-      <div id="immersion-context-box" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-2">
-        <div class="flex justify-between items-center">
-          <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-            <i class="fa-solid fa-microphone-lines text-emerald-400 mr-1"></i> Extrait Débit Réel
-          </span>
-          <span id="immersion-tag" class="text-[11px] text-emerald-400 font-mono"></span>
+      <!-- Immersion Snippet -->
+      <div id="immersion-context-box" class="bg-zinc-950 border border-zinc-800/80 rounded-lg p-3.5 space-y-2">
+        <div class="flex justify-between items-center text-[10px] text-zinc-400 font-medium">
+          <span class="flex items-center gap-1"><i class="fa-solid fa-headphones text-zinc-500"></i> Extrait d'émission / Débit réel</span>
+          <span id="immersion-tag" class="font-mono text-zinc-300"></span>
         </div>
-        <p id="immersion-desc" class="text-xs text-slate-300"></p>
-        <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+        <p id="immersion-desc" class="text-xs text-zinc-400"></p>
+        <div class="p-3 bg-zinc-900/60 rounded-md border border-zinc-800/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
           <div>
-            <div id="immersion-sample-lat" class="text-xs text-slate-300 font-mono"></div>
-            <div id="immersion-sample-ar" class="text-base font-arabic text-emerald-400 font-bold mt-0.5"></div>
+            <div id="immersion-sample-lat" class="text-xs text-zinc-300 font-mono"></div>
+            <div id="immersion-sample-ar" class="text-sm font-arabic text-zinc-100 font-semibold mt-0.5"></div>
           </div>
-          <button id="immersion-play-btn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium rounded-lg text-xs flex items-center gap-1.5 shrink-0 transition border border-slate-700">
-            <i class="fa-solid fa-volume-high text-emerald-400"></i> Écouter
+          <button id="immersion-play-btn" class="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium rounded-md text-xs flex items-center gap-1.5 shrink-0 transition border border-zinc-700">
+            <i class="fa-solid fa-volume-high text-xs"></i> Écouter
           </button>
         </div>
       </div>
 
-      <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
-        <div id="ex-progress" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+      <div class="w-full bg-zinc-800 rounded-full h-1 overflow-hidden">
+        <div id="ex-progress" class="bg-zinc-300 h-full transition-all duration-300" style="width: 0%"></div>
       </div>
 
-      <div id="exercise-box" class="space-y-5"></div>
+      <div id="exercise-box" class="space-y-4"></div>
     </section>
 
   </main>
@@ -221,7 +217,7 @@
         lessonsCount: 50,
         themes: "Transports, restaurant, expressions, dialogues, météo, santé, voyage, téléphone, fêtes, argent",
         subThemes: [
-          { title: "Grand Taxi & Trajets", mediaSource: "Station Taxi Interurbain", mediaDesc: "Négociation d'une course rapide.", vocab: "Blassa l Casa 3afak, khlless 3liya", ar: "بلاصة لكازا عافاك، خلّص عليا", lat: "blassa" },
+          { title: "Grand Taxi & Trajets", mediaSource: "Station Taxi", mediaDesc: "Négociation d'une course rapide.", vocab: "Blassa l Casa 3afak, khlless 3liya", ar: "بلاصة لكازا عافاك، خلّص عليا", lat: "blassa" },
           { title: "Commander au Restaurant", mediaSource: "Restaurant Grillades", mediaDesc: "Commande de plats variés et thé.", vocab: "Jib lina mechaoui, chelada w barad atay", ar: "جيب لينا مشاوي، شلاضة وبراد أتاي", lat: "jib lina" },
           { title: "Expressions du Quotidien", mediaSource: "Talk-show Radio", mediaDesc: "Réaction calme face aux imprévus.", vocab: "Hanya ma kayn mouchkil, kolchi mzyan", ar: "هانية ما كاين مشكل، كولشي مزيان", lat: "hanya" },
           { title: "Dialogues Spontanés", mediaSource: "Échange de Rue", mediaDesc: "Discussion spontanée sur un sujet local.", vocab: "Chouf m3aya had l-qadiya ki dayra", ar: "شوف معايا هاد القضية كي دايرة", lat: "chouf m3aya" },
@@ -246,7 +242,7 @@
           { title: "Négation Renforcée", mediaSource: "Témoignage Direct", mediaDesc: "Négation catégorique avec ma3emmer.", vocab: "Ma-3emmerni cheft bhal had t-tessrof", ar: "ماعمرني شفت بحال هاد التصرف", lat: "ma-3emmerni" },
           { title: "Temps Composés & Narrations", mediaSource: "Récit de Vie", mediaDesc: "Narration d'habitudes passées prolongées.", vocab: "Kan kay-khdem mzyan qbel ma y-ssafar", ar: "كان كايخدم مزيان قبل ما يسافر", lat: "kan kay-khdem" },
           { title: "Conditionnel Passé", mediaSource: "Entretien Professionnel", mediaDesc: "Expression d'exigences préalables non remplies.", vocab: "Kan khassk t3lemna bach n-wejdou", ar: "كان خاصك تعلمنا باش نوجدوا", lat: "kan khassk" },
-          { title: "Vocabulaire des Médias", mediaSource: "Flash Info 2M", mediaDesc: "Synthèse de l'actualité nationale.", vocab: "L-akhbar d l-yom f l-maghrib w l-3alam", ar: "الأخبار د اليوم فالمغرب والعالم", lat: "l-akhbar" },
+          { title: "Vocabulaire des Médias", mediaSource: "Flash Info", mediaDesc: "Synthèse de l'actualité nationale.", vocab: "L-akhbar d l-yom f l-maghrib w l-3alam", ar: "الأخبار د اليوم فالمغرب والعالم", lat: "l-akhbar" },
           { title: "Affaires & Contrats", mediaSource: "Négociation Entreprise", mediaDesc: "Validation des clauses contractuelles.", vocab: "Khdmna contrat s-seh w tfahmna", ar: "خدمنا كونطرا الصحيح وتفاهمنا", lat: "contrat" },
           { title: "Cinéma & Humour", mediaSource: "Critique Cinéma", mediaDesc: "Analyse du ton satirique d'un film.", vocab: "L-film fih comedia wa3ra w tmetil nadi", ar: "الفيلم فيه كوميديا واعرة وتمثيل ناضي", lat: "wa3ra" }
         ]
@@ -257,16 +253,16 @@
         lessonsCount: 50,
         themes: "Humour, débats, narration, régional, philosophie, poésie, politique, économie, littérature, sagesse populaire",
         subThemes: [
-          { title: "Second Degré & Sous-entendus", mediaSource: "Humour & Stand-up", mediaDesc: "Punchlines et sous-entendus imagés.", vocab: "Kay-dreb l-ma3na b d-dehk w l-fenn", ar: "كايضرب المعنى بالضحك والفن", lat: "l-ma3na" },
-          { title: "Débats Contradictoires", mediaSource: "Débat d'Économie Radio", mediaDesc: "Confrontation d'arguments socio-économiques.", vocab: "Men jihti, had l-qadiya fiha w fiha", ar: "من جهتي، هاد القضية فيها وفيها", lat: "men jihti" },
-          { title: "Storytelling Ancien", mediaSource: "Conteur Jemaa el-Fna", mediaDesc: "Introduction traditionnelle des contes.", vocab: "Kan ya ma kan f qdim zman w salif l-3asr", ar: "كان يا ما كان فقطيم الزمان وسالف العصر", lat: "kan ya ma kan" },
+          { title: "Second Degré & Sous-entendus", mediaSource: "Stand-up Marocain", mediaDesc: "Punchlines et sous-entendus imagés.", vocab: "Kay-dreb l-ma3na b d-dehk w l-fenn", ar: "كايضرب المعنى بالضحك والفن", lat: "l-ma3na" },
+          { title: "Débats Contradictoires", mediaSource: "Débat Économique", mediaDesc: "Confrontation d'arguments socio-économiques.", vocab: "Men jihti, had l-qadiya fiha w fiha", ar: "من جهتي، هاد القضية فيها وفيها", lat: "men jihti" },
+          { title: "Storytelling Ancien", mediaSource: "Place Jemaa el-Fna", mediaDesc: "Introduction traditionnelle des conteurs.", vocab: "Kan ya ma kan f qdim zman w salif l-3asr", ar: "كان يا ما كان فقطيم الزمان وسالف العصر", lat: "kan ya ma kan" },
           { title: "Dialectes Régionaux", mediaSource: "Interview Chamal / Nord", mediaDesc: "Spécificités lexicales du parler du Nord.", vocab: "Chni kat-3mel a 3ayel f Tangis ?", ar: "شني كادعمل أ عايل ف طنجيس ؟", lat: "chni" },
           { title: "Philosophie Populaire", mediaSource: "Discussion Littéraire", mediaDesc: "Réflexion sur le destin et les aléas de la vie.", vocab: "D-dnya ghatemchi w tji b l-qdar", ar: "الدنيا غاتمشي وتجي بالقدر", lat: "d-dnya" },
           { title: "Poésie Melhoun & Zajal", mediaSource: "Récitation Traditionnelle", mediaDesc: "Structure poétique et rimes en Melhoun.", vocab: "Klam l-mouzon w l-hikma f l-qssida", ar: "كلام الموزون والحكمة فالقصيدة", lat: "mouzon" },
-          { title: "Discours Politique", mediaSource: "Tribune Débats", mediaDesc: "Terminologie sur la citoyenneté et réformes.", vocab: "L-mowatana, l-islahat w l-hoqouq", ar: "المواطنة، الإصلاحات والحقوق", lat: "islahat" },
-          { title: "Macroéconomie & Marchés", mediaSource: "Revue Économique", mediaDesc: "Projets de développement et investissements structurants.", vocab: "L-istithmar, l-iqtisad w l-machari3", ar: "الاستثمار، الاقتصاد والمشاريع", lat: "iqtisad" },
+          { title: "Discours Politique", mediaSource: "Tribune Parlementaire", mediaDesc: "Terminologie sur la citoyenneté et réformes.", vocab: "L-mowatana, l-islahat w l-hoqouq", ar: "المواطنة، الإصلاحات والحقوق", lat: "islahat" },
+          { title: "Macroéconomie & Marchés", mediaSource: "Revue Économique", mediaDesc: "Projets de développement et investissements.", vocab: "L-istithmar, l-iqtisad w l-machari3", ar: "الاستثمار، الاقتصاد والمشاريع", lat: "iqtisad" },
           { title: "Légendes & Mythes", mediaSource: "Patrimoine Oral", mediaDesc: "Mythes et croyances populaires d'autrefois.", vocab: "Hikayat n-nas d zman w l-asatir", ar: "حكايات الناس د زمان والأساطير", lat: "hikayat" },
-          { title: "Proverbes & Sagesse", mediaSource: "Sagesse Marocaine", mediaDesc: "Explication de proverbes anciens applicables aujourd'hui.", vocab: "Li fat mat w li jay 3end lah", ar: "اللي فات مات واللي جاي عند الله", lat: "li fat mat" }
+          { title: "Proverbes & Sagesse", mediaSource: "Sagesse Ancestrale", mediaDesc: "Explication de proverbes anciens applicables aujourd'hui.", vocab: "Li fat mat w li jay 3end lah", ar: "اللي فات مات واللي جاي عند الله", lat: "li fat mat" }
         ]
       }
     ];
@@ -322,7 +318,7 @@
       }
     ];
 
-    // Build the 250 complete lessons
+    // Build 250 lessons
     const fullCurriculum = tableStructure.map(lvl => {
       let lessons = [];
       for (let i = 0; i < lvl.lessonsCount; i++) {
@@ -331,7 +327,7 @@
         lessons.push({
           id: `${lvl.code.toLowerCase()}-${i+1}`,
           number: i + 1,
-          title: `${theme.title} ${part > 1 ? '(Partie ' + part + ')' : ''}`,
+          title: `${theme.title} ${part > 1 ? '(' + part + ')' : ''}`,
           mediaSource: theme.mediaSource,
           mediaDesc: theme.mediaDesc,
           mediaVocab: theme.vocab,
@@ -347,7 +343,7 @@
             },
             {
               type: "dictation",
-              prompt: `Écoute l'extrait audio et écris le terme clé en transcription (3arabizi) :`,
+              prompt: `Écoute l'extrait et écris le terme clé en transcription (3arabizi) :`,
               answer: theme.lat,
               arabic: theme.ar,
               tts: theme.vocab
@@ -366,9 +362,9 @@
       return { ...lvl, lessons };
     });
 
-    // --- STATE ---
-    let userMistakes = JSON.parse(localStorage.getItem('darija_mistakes_v6') || '[]');
-    let completedLessons = JSON.parse(localStorage.getItem('darija_completed_v6') || '[]');
+    // State
+    let userMistakes = JSON.parse(localStorage.getItem('darija_mistakes_clean') || '[]');
+    let completedLessons = JSON.parse(localStorage.getItem('darija_completed_clean') || '[]');
     let currentSession = null;
     let currentIndex = 0;
     let isReviewMode = false;
@@ -376,7 +372,6 @@
     let c2TimerInterval = null;
     let c2TimeLeft = 5.0;
 
-    // --- AUDIO TTS ---
     function playAudio(text) {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
@@ -387,7 +382,6 @@
       }
     }
 
-    // --- NAVIGATION ---
     function switchTab(tab) {
       document.getElementById('view-table').classList.toggle('hidden', tab !== 'table');
       document.getElementById('view-level-detail').classList.toggle('hidden', tab !== 'detail');
@@ -412,17 +406,17 @@
       container.innerHTML = lvl.lessons.map(l => {
         const isDone = completedLessons.includes(l.id);
         return `
-          <div class="flex items-center justify-between p-3 bg-slate-900/60 border ${isDone ? 'border-emerald-800/50 bg-emerald-950/10' : 'border-slate-800/80'} rounded-xl hover:border-slate-700 transition">
+          <div class="flex items-center justify-between p-3 bg-zinc-900/40 border ${isDone ? 'border-zinc-700/80 bg-zinc-900/80' : 'border-zinc-800/80'} rounded-lg hover:border-zinc-700 transition">
             <div class="flex items-center space-x-3">
-              <span class="font-mono text-xs font-bold w-6 ${isDone ? 'text-emerald-400' : 'text-slate-500'}">
-                ${isDone ? '<i class="fa-solid fa-check"></i>' : '#' + l.number}
+              <span class="font-mono text-xs w-6 ${isDone ? 'text-zinc-300 font-bold' : 'text-zinc-500'}">
+                ${isDone ? '<i class="fa-solid fa-check text-xs"></i>' : '#' + l.number}
               </span>
               <div>
-                <div class="text-xs font-semibold text-slate-200">${l.title}</div>
-                <div class="text-[10px] text-slate-400 font-mono mt-0.5">${l.mediaSource}</div>
+                <div class="text-xs font-medium text-zinc-200">${l.title}</div>
+                <div class="text-[10px] text-zinc-500 font-mono mt-0.5">${l.mediaSource}</div>
               </div>
             </div>
-            <button onclick="startLesson('${lvl.code}', '${l.id}')" class="px-3.5 py-1.5 ${isDone ? 'bg-slate-800 text-emerald-300 border border-slate-700' : 'bg-emerald-600 hover:bg-emerald-500 text-white'} rounded-lg text-xs font-semibold transition">
+            <button onclick="startLesson('${lvl.code}', '${l.id}')" class="px-3 py-1.5 ${isDone ? 'bg-zinc-800 text-zinc-300 border border-zinc-700' : 'bg-zinc-100 hover:bg-white text-zinc-900 font-semibold'} rounded-md text-xs transition">
               ${isDone ? 'Revoir' : 'Démarrer'}
             </button>
           </div>
@@ -435,22 +429,21 @@
     function renderMainTable() {
       const tbody = document.getElementById('table-body');
       tbody.innerHTML = tableStructure.map(row => `
-        <tr onclick="showLevelDetail('${row.code}')" class="hover:bg-slate-800/40 cursor-pointer transition">
-          <td class="py-3.5 px-4 sm:px-6 font-semibold text-slate-100">${row.name}</td>
-          <td class="py-3.5 px-3 sm:px-4 text-slate-400 font-mono text-center">${row.lessonsCount}</td>
-          <td class="py-3.5 px-4 sm:px-6 text-slate-300 leading-relaxed">${row.themes}</td>
+        <tr onclick="showLevelDetail('${row.code}')" class="hover:bg-zinc-900/60 cursor-pointer transition">
+          <td class="py-3.5 px-4 sm:px-5 font-semibold text-zinc-100">${row.name}</td>
+          <td class="py-3.5 px-3 sm:px-4 text-zinc-400 font-mono text-center">${row.lessonsCount}</td>
+          <td class="py-3.5 px-4 sm:px-5 text-zinc-400 leading-relaxed">${row.themes}</td>
         </tr>
       `).join('');
     }
 
-    // --- BILINGUAL VERIFICATION ---
     function checkBilingualAccess() {
       const totalLessons = 250;
       const isComplete = completedLessons.length >= totalLessons && userMistakes.length === 0;
       
       document.getElementById('bilingual-locked').classList.toggle('hidden', isComplete);
       document.getElementById('bilingual-unlocked').classList.toggle('hidden', !isComplete);
-      document.getElementById('lock-status-text').innerText = `${completedLessons.length} / ${totalLessons} validées • ${userMistakes.length} fautes en attente`;
+      document.getElementById('lock-status-text').innerText = `${completedLessons.length} / ${totalLessons} validées • ${userMistakes.length} faute(s)`;
 
       if (isComplete) {
         startC2Challenge();
@@ -472,21 +465,21 @@
       const box = document.getElementById('c2-test-box');
 
       box.innerHTML = `
-        <div class="space-y-4">
-          <div class="p-4 bg-slate-950 rounded-xl border border-slate-800">
-            <div class="text-xs text-slate-400 font-semibold mb-1">Mise en situation spontanée :</div>
-            <div class="text-xs sm:text-sm font-medium text-white leading-relaxed">${item.situation}</div>
-            <div class="text-base text-right font-arabic text-emerald-400 font-bold mt-2">${item.ar}</div>
+        <div class="space-y-3">
+          <div class="p-3.5 bg-zinc-950 rounded-lg border border-zinc-800">
+            <div class="text-[11px] text-zinc-400 font-medium mb-1">Mise en situation spontanée :</div>
+            <div class="text-xs sm:text-sm font-medium text-zinc-200 leading-relaxed">${item.situation}</div>
+            <div class="text-sm text-right font-arabic text-zinc-100 font-bold mt-1.5">${item.ar}</div>
           </div>
 
           <div class="grid gap-2">
             ${item.options.map((opt, i) => `
-              <button onclick="checkC2Answer(${i})" class="w-full text-left p-3.5 bg-slate-950 border border-slate-800 hover:border-slate-600 rounded-xl text-xs text-slate-200 transition">
+              <button onclick="checkC2Answer(${i})" class="w-full text-left p-3 bg-zinc-950 border border-zinc-800 hover:border-zinc-600 rounded-lg text-xs text-zinc-300 transition">
                 ${opt}
               </button>
             `).join('')}
           </div>
-          <div id="c2-feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+          <div id="c2-feedback" class="hidden p-3 rounded-lg text-xs font-medium"></div>
         </div>
       `;
 
@@ -509,8 +502,8 @@
       fb.classList.remove('hidden');
 
       if (selectedIdx === item.answer) {
-        fb.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-800';
-        fb.innerHTML = `<i class="fa-solid fa-check mr-1.5"></i> Réflexe exact ! ${item.explanation}`;
+        fb.className = 'p-3 rounded-lg text-xs font-medium bg-zinc-900 border border-zinc-700 text-zinc-200';
+        fb.innerHTML = `<i class="fa-solid fa-check mr-1.5 text-zinc-400"></i> Exact. ${item.explanation}`;
         setTimeout(() => {
           c2ChallengeIndex++;
           if (c2ChallengeIndex < c2BilingualChallenges.length) {
@@ -518,29 +511,28 @@
           } else {
             showC2Success();
           }
-        }, 1400);
+        }, 1300);
       } else {
-        fb.className = 'p-3 rounded-xl text-xs font-semibold bg-rose-950/80 text-rose-300 border border-rose-800';
-        fb.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> ${selectedIdx === -1 ? 'Temps écoulé !' : 'Incorrect.'} (${item.explanation})`;
+        fb.className = 'p-3 rounded-lg text-xs font-medium bg-rose-950/40 border border-rose-800/60 text-rose-300';
+        fb.innerHTML = `<i class="fa-solid fa-xmark mr-1.5"></i> ${selectedIdx === -1 ? 'Temps écoulé !' : 'Incorrect.'} (${item.explanation})`;
       }
     }
 
     function showC2Success() {
       document.getElementById('c2-test-box').innerHTML = `
         <div class="text-center py-6 space-y-3">
-          <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-xl flex items-center justify-center mx-auto text-xl border border-emerald-500/30">
-            <i class="fa-solid fa-certificate"></i>
+          <div class="w-10 h-10 bg-zinc-800 text-zinc-100 rounded-lg flex items-center justify-center mx-auto text-base border border-zinc-700">
+            <i class="fa-solid fa-check"></i>
           </div>
-          <h3 class="text-base font-bold text-white">Niveau C2 Bilingue Confirmé</h3>
-          <p class="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed">
-            Tu as assimilé les réflexes spontanés et la compréhension des nuances fines sans traduire dans ta tête.
+          <h3 class="text-sm font-semibold text-white">Niveau C2 Validé</h3>
+          <p class="text-xs text-zinc-400 max-w-sm mx-auto leading-relaxed">
+            Tu as démontré une compréhension instantanée des nuances idiomatiques sans traduction mentale.
           </p>
-          <button onclick="showTableView()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 font-semibold rounded-xl text-xs text-white transition border border-slate-700">Retour au tableau</button>
+          <button onclick="showTableView()" class="px-4 py-2 bg-zinc-100 hover:bg-white text-zinc-900 font-semibold rounded-lg text-xs transition">Retour au tableau</button>
         </div>
       `;
     }
 
-    // --- REGULAR EXERCISES ---
     function startLesson(levelCode, lessonId) {
       const lvl = fullCurriculum.find(l => l.code === levelCode);
       const lesson = lvl.lessons.find(l => l.id === lessonId);
@@ -566,8 +558,8 @@
         id: "rev_session",
         title: "Session de Rattrapage",
         level: "REV",
-        mediaSource: "Révision des notions",
-        mediaDesc: "Concentre-toi sur les erreurs enregistrées pour valider le 100%.",
+        mediaSource: "Erreurs enregistrées",
+        mediaDesc: "Révise tes erreurs pour atteindre 100% de complétion.",
         mediaVocab: "Moroccan Darija Review",
         mediaAr: "مراجعة الأخطاء",
         questions: [...userMistakes]
@@ -604,34 +596,34 @@
       document.getElementById('ex-progress').style.width = `${(currentIndex / currentSession.questions.length) * 100}%`;
 
       let audioBtn = q.arabic ? `
-        <button onclick="playAudio('${q.arabic}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition mb-3">
-          <i class="fa-solid fa-volume-high text-emerald-400"></i> Écouter (${q.tts})
+        <button onclick="playAudio('${q.arabic}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded-md text-xs font-medium text-zinc-300 hover:text-white transition mb-3">
+          <i class="fa-solid fa-volume-high text-xs"></i> Écouter (${q.tts})
         </button>
       ` : '';
 
       let body = '';
       if (q.type === 'quiz') {
         body = `<div class="grid gap-2">${q.options.map((opt, i) => `
-          <button onclick="checkQuiz(${i})" class="w-full text-left p-3 bg-slate-950 border border-slate-800 hover:border-slate-600 rounded-xl text-xs text-slate-200 transition">
+          <button onclick="checkQuiz(${i})" class="w-full text-left p-3 bg-zinc-950 border border-zinc-800 hover:border-zinc-600 rounded-lg text-xs text-zinc-300 transition">
             ${opt}
           </button>
         `).join('')}</div>`;
       } else if (q.type === 'dictation') {
         body = `
-          <div class="space-y-2.5">
-            <input type="text" id="dict-input" placeholder="Écris en transcription latine (3arabizi)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-slate-600 font-mono" autocomplete="off" />
-            <button onclick="checkDict()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 font-semibold rounded-xl text-xs text-white transition">Valider</button>
+          <div class="space-y-2">
+            <input type="text" id="dict-input" placeholder="Écris en transcription (3arabizi)..." class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-zinc-600 font-mono" autocomplete="off" />
+            <button onclick="checkDict()" class="w-full py-2 bg-zinc-100 hover:bg-white text-zinc-900 font-semibold rounded-lg text-xs transition">Valider</button>
           </div>
         `;
       } else if (q.type === 'reorder') {
         const tokens = [...q.tokens].sort(() => Math.random() - 0.5);
         body = `
-          <div class="space-y-3">
-            <div id="reorder-zone" class="min-h-[44px] p-2.5 bg-slate-950 border border-slate-800 rounded-xl flex flex-wrap gap-1.5 text-xs font-mono text-emerald-400 items-center"></div>
-            <div class="flex flex-wrap gap-1.5">${tokens.map(t => `<button onclick="addToken('${t}')" class="px-2.5 py-1 bg-slate-800 border border-slate-700 text-slate-200 rounded-lg text-xs font-mono">${t}</button>`).join('')}</div>
+          <div class="space-y-2.5">
+            <div id="reorder-zone" class="min-h-[40px] p-2.5 bg-zinc-950 border border-zinc-800 rounded-lg flex flex-wrap gap-1.5 text-xs font-mono text-zinc-200 items-center"></div>
+            <div class="flex flex-wrap gap-1.5">${tokens.map(t => `<button onclick="addToken('${t}')" class="px-2.5 py-1 bg-zinc-900 border border-zinc-800 text-zinc-300 rounded-md text-xs font-mono">${t}</button>`).join('')}</div>
             <div class="flex gap-2">
-              <button onclick="clearTokens()" class="px-3 py-2 bg-slate-800 border border-slate-700 text-slate-400 rounded-xl text-xs">Effacer</button>
-              <button onclick="checkReorder()" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-500 font-semibold rounded-xl text-xs text-white">Vérifier</button>
+              <button onclick="clearTokens()" class="px-3 py-1.5 bg-zinc-900 border border-zinc-800 text-zinc-400 rounded-md text-xs">Effacer</button>
+              <button onclick="checkReorder()" class="flex-1 py-1.5 bg-zinc-100 hover:bg-white text-zinc-900 font-semibold rounded-md text-xs">Vérifier</button>
             </div>
           </div>
         `;
@@ -640,11 +632,11 @@
       box.innerHTML = `
         <div>
           ${audioBtn}
-          <div class="text-xs font-semibold text-slate-200 mb-1">${q.prompt}</div>
-          ${q.arabic ? `<div class="text-base text-right text-slate-100 font-arabic pb-1">${q.arabic}</div>` : ''}
+          <div class="text-xs font-medium text-zinc-200 mb-1">${q.prompt}</div>
+          ${q.arabic ? `<div class="text-sm text-right text-zinc-100 font-arabic pb-1">${q.arabic}</div>` : ''}
         </div>
         ${body}
-        <div id="feedback" class="hidden p-3 rounded-xl text-xs font-semibold mt-3"></div>
+        <div id="feedback" class="hidden p-2.5 rounded-lg text-xs font-medium mt-2"></div>
       `;
     }
 
@@ -660,13 +652,13 @@
     function logMistake(q) {
       if (!userMistakes.some(m => m.prompt === q.prompt)) {
         userMistakes.push(q);
-        localStorage.setItem('darija_mistakes_v6', JSON.stringify(userMistakes));
+        localStorage.setItem('darija_mistakes_clean', JSON.stringify(userMistakes));
       }
       updateMistakeCounter();
     }
     function removeMistake(q) {
       userMistakes = userMistakes.filter(m => m.prompt !== q.prompt);
-      localStorage.setItem('darija_mistakes_v6', JSON.stringify(userMistakes));
+      localStorage.setItem('darija_mistakes_clean', JSON.stringify(userMistakes));
       updateMistakeCounter();
     }
     function updateMistakeCounter() {
@@ -674,14 +666,14 @@
       document.getElementById('mistake-counter').innerText = `${count} faute${count > 1 ? 's' : ''}`;
       document.getElementById('review-banner').classList.toggle('hidden', count === 0);
       document.getElementById('banner-mistake-count').innerText = count;
-      document.getElementById('progress-indicator').innerText = `${completedLessons.length}/250 validées`;
+      document.getElementById('progress-indicator').innerText = `${completedLessons.length} / 250 leçons`;
     }
 
     function showFeedback(correct, msg) {
       const fb = document.getElementById('feedback');
-      fb.classList.remove('hidden', 'bg-emerald-950/80', 'text-emerald-300', 'border-emerald-700', 'bg-rose-950/80', 'text-rose-300', 'border-rose-700');
-      fb.classList.add('border', correct ? 'bg-emerald-950/80' : 'bg-rose-950/80', correct ? 'text-emerald-300' : 'text-rose-300', correct ? 'border-emerald-700' : 'border-rose-700');
-      fb.innerHTML = `<i class="fa-solid fa-${correct ? 'circle-check' : 'circle-xmark'} mr-1.5"></i> ${msg}`;
+      fb.classList.remove('hidden', 'bg-zinc-900', 'text-zinc-200', 'border-zinc-700', 'bg-rose-950/40', 'text-rose-300', 'border-rose-800/60');
+      fb.classList.add('border', correct ? 'bg-zinc-900' : 'bg-rose-950/40', correct ? 'text-zinc-200' : 'text-rose-300', correct ? 'border-zinc-700' : 'border-rose-800/60');
+      fb.innerHTML = `<i class="fa-solid fa-${correct ? 'check' : 'xmark'} mr-1.5"></i> ${msg}`;
 
       setTimeout(() => {
         currentIndex++;
@@ -692,27 +684,27 @@
           if (!isReviewMode && currentSession.id) {
             if (!completedLessons.includes(currentSession.id)) {
               completedLessons.push(currentSession.id);
-              localStorage.setItem('darija_completed_v6', JSON.stringify(completedLessons));
+              localStorage.setItem('darija_completed_clean', JSON.stringify(completedLessons));
             }
           }
           document.getElementById('exercise-box').innerHTML = `
-            <div class="text-center py-6 space-y-3">
-              <div class="w-12 h-12 bg-slate-800 text-emerald-400 rounded-xl flex items-center justify-center mx-auto text-xl border border-slate-700">
+            <div class="text-center py-5 space-y-3">
+              <div class="w-9 h-9 bg-zinc-800 text-zinc-100 rounded-lg flex items-center justify-center mx-auto text-sm border border-zinc-700">
                 <i class="fa-solid fa-check"></i>
               </div>
-              <h3 class="text-sm font-bold text-white">Leçon Validée !</h3>
-              <button onclick="exitExercise()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl text-xs transition border border-slate-700">Retour au tableau</button>
+              <h3 class="text-xs font-semibold text-zinc-100">Leçon Validée</h3>
+              <button onclick="exitExercise()" class="px-3 py-1.5 bg-zinc-100 hover:bg-white text-zinc-900 font-semibold rounded-md text-xs transition">Retour au tableau</button>
             </div>
           `;
         }
-      }, 1200);
+      }, 1100);
     }
 
     function checkQuiz(i) {
       const q = currentSession.questions[currentIndex];
       if (i === q.answer) {
         if (isReviewMode) removeMistake(q);
-        showFeedback(true, "Exact !");
+        showFeedback(true, "Exact");
       } else {
         logMistake(q);
         showFeedback(false, `Solution : ${q.options[q.answer]}`);
@@ -724,7 +716,7 @@
       const q = currentSession.questions[currentIndex];
       if (val.includes(q.answer.toLowerCase()) || q.answer.toLowerCase().includes(val)) {
         if (isReviewMode) removeMistake(q);
-        showFeedback(true, "Bonne transcription.");
+        showFeedback(true, "Bonne transcription");
       } else {
         logMistake(q);
         showFeedback(false, `Attendu : "${q.answer}"`);
@@ -735,7 +727,7 @@
       const q = currentSession.questions[currentIndex];
       if (selectedTokens.join(' ').toLowerCase() === q.correct.toLowerCase()) {
         if (isReviewMode) removeMistake(q);
-        showFeedback(true, "Ordre parfait.");
+        showFeedback(true, "Ordre parfait");
       } else {
         logMistake(q);
         showFeedback(false, `Solution : "${q.correct}"`);
@@ -748,5 +740,6 @@
   </script>
 </body>
 </html>
+
 
 
